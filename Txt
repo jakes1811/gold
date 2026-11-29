@@ -1,6 +1,16 @@
-ERROR:  column "latest_headline" does not exist
-LINE 4:     COUNT(latest_headline) AS headline_count
-                  ^ 
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'fintel_gold'
+  AND table_name = 'gold_news_sentiment'
+ORDER BY ordinal_position;
 
-SQL state: 42703
-Character: 61
+SELECT *
+FROM fintel_gold.gold_news_sentiment
+LIMIT 10;
+
+SELECT
+    symbol,
+    COUNT(*) AS news_count
+FROM fintel_gold.gold_news_sentiment
+GROUP BY symbol
+ORDER BY symbol;
