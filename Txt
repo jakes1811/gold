@@ -8,3 +8,14 @@ SELECT
 FROM fintel_gold.gold_news_sentiment
 GROUP BY DATE(published_at)
 ORDER BY news_date;
+
+SELECT
+    DATE(published_at) AS news_date,
+    COUNT(*) AS total_records,
+    COUNT(*) FILTER (
+        WHERE event_time IS NULL
+    ) AS null_event_time
+FROM fintel_gold.gold_news_sentiment
+WHERE published_at >= CURRENT_DATE - INTERVAL '7 days'
+GROUP BY DATE(published_at)
+ORDER BY news_date;
