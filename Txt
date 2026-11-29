@@ -1,17 +1,6 @@
-SELECT
-    symbol,
-    COUNT(*) AS news_count,
-    COUNT(latest_headline) AS headline_count
-FROM fintel_gold.gold_news_sentiment
-GROUP BY symbol
-ORDER BY symbol;
+ERROR:  column "latest_headline" does not exist
+LINE 4:     COUNT(latest_headline) AS headline_count
+                  ^ 
 
-SELECT
-    COUNT(*) AS total_records,
-    COUNT(latest_headline) AS non_null_headlines
-FROM fintel_gold.gold_sentiment_price;
-
-SELECT DISTINCT n.symbol
-FROM fintel_gold.gold_news_sentiment n
-INNER JOIN fintel_gold.gold_sentiment_price s
-    ON UPPER(TRIM(n.symbol)) = UPPER(TRIM(s.symbol));
+SQL state: 42703
+Character: 61
