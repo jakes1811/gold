@@ -1,74 +1,79 @@
-I have reviewed your inspection report and understood the two confirmed root causes.
+I want to implement one new feature in my existing FinTel Streamlit dashboard.
 
-**I APPROVE implementing the following two fixes only:**
+## Feature: Clickable News Headlines – Open Original News Article
 
-### 1. Fix the datetime mismatch
-In `gold_job_v4.py` and `gold_storage.py`, ensure that timestamps used as dictionary keys are normalized to the same timezone-aware UTC representation.
+In the Dashboard tab, there is a section called **Latest News**. Currently, it displays news headlines, company ticker, publisher/source, publication date, and FinBERT sentiment.
 
-Specifically:
-- Normalize both PostgreSQL-returned timestamps and Spark-collected timestamps.
-- Ensure `(symbol, window_start)` keys match correctly.
-- Do not change the actual timestamp values or introduce timezone shifts.
-- Ensure the news retrieved from PostgreSQL is not discarded because of datetime representation differences.
+I want every news headline to be clickable.
 
-### 2. Fix historical news timestamp handling
-Update the news processing and lookup logic to use:
+### Expected functionality
 
-`COALESCE(event_time, published_at)`
+When I click a particular news headline, it should redirect me to the original article page on the publisher's website.
 
-Specifically:
-- Use `event_time` when available.
-- Otherwise use `published_at`.
-- Preserve both original timestamp columns.
-- Do not overwrite actual publication timestamps.
-- Do not use `window_end` as an artificial publication timestamp because our investigation confirmed that all 102 records have at least one usable timestamp.
+For example:
+- A Coal India news headline should open its original news article.
+- A Sun Pharma news headline should open its original news article.
+- An Infosys news headline should open its original news article.
 
-### Implementation restrictions
+Each headline must open its own corresponding article, not a generic publisher homepage or search page.
 
-- Modify only the files necessary for these two fixes.
-- Preserve the existing Gold V4 architecture and all three streaming queries.
-- Preserve existing PostgreSQL table names, columns, primary keys, and conflict keys.
-- Do not change stock metrics, FinBERT sentiment processing, alerts, audit functionality, or dashboard layout.
-- Do not implement additional sentiment aggregation improvements in this change.
-- Do not introduce unnecessary schema changes.
-- Do not delete PostgreSQL records or tables.
-- Do not reset Kafka topics or Spark checkpoints.
-- Do not rewrite the entire project.
+### First inspect the existing implementation
 
-### Historical data recovery
+Trace the complete news data flow:
 
-After fixing the code, determine how to refresh the existing `gold_sentiment_price` records using the already available historical news and stock-window data.
+RSS feed → Bronze news → Silver news → Gold news → PostgreSQL → Streamlit Latest News section.
 
-Before executing any database modification:
-- Explain the exact SQL operation.
-- Explain which records it will affect.
-- Ensure it is an additive/upsert-based recovery wherever possible.
-- Preserve existing stock metrics and other Gold outputs.
+Investigate:
 
-If a destructive operation appears necessary, stop and ask me first.
+1. Whether the original article URL is collected from RSS feeds.
+2. Whether the article URL is retained in Bronze and Silver layers.
+3. Whether the URL is available in the Gold news tables.
+4. Whether PostgreSQL stores the original article URL.
+5. Which SQL query retrieves the Latest News records.
+6. How the Streamlit dashboard renders the headlines.
 
-### Testing
+### Implementation requirements
 
-After implementation, validate:
+If the original article URL is already available:
+- Reuse the existing URL.
+- Make each headline clickable.
+- Open the original article in a new browser tab.
+- Preserve the existing headline styling and dashboard layout.
+- Keep the publisher, company ticker, publication date, and sentiment information visible.
 
-1. Python syntax and imports.
-2. Datetime key equality between Spark and PostgreSQL representations.
-3. Historical news matching using `published_at`.
-4. Recent news matching using `event_time`.
-5. Correct population of `latest_headline`.
-6. Correct population of sentiment fields.
-7. Correct `article_count`.
-8. No regression in stock metrics, alerts, or audit.
-9. Streamlit successfully displays the integrated news and price data.
+If the URL is missing from the Gold layer:
+- Identify where it is lost in the pipeline.
+- Propose the minimum necessary changes to preserve the original article URL.
+- Check whether the existing database schema needs modification.
+- Do not invent or construct article URLs from headlines.
+- Do not use publisher homepage URLs as substitutes.
+- If a valid URL is unavailable, display the headline as non-clickable.
 
-### Final report
+### Important restrictions
 
-Tell me:
-- Which files you modified.
-- What exact changes you made.
-- Why each change fixes the problem.
-- What tests you performed and their results.
-- Whether historical records were successfully recovered.
-- Exact commands I should run to restart and verify the pipeline.
+Do not modify any files immediately.
 
-**Important:** I approve only the two fixes described above. If you discover another issue requiring changes outside this scope, stop and ask for my permission before proceeding.
+First inspect the code and report:
+1. Where the original article URL is currently stored.
+2. Whether it reaches PostgreSQL.
+3. Why the dashboard currently does not make headlines clickable.
+4. Which files and functions need modification.
+5. Your proposed implementation.
+
+Do not change unrelated pipeline functionality.
+
+Do not modify the existing Gold V4 processing, sentiment calculations, stock metrics, alerts, audit, or Integrated News & Price functionality.
+
+Do not delete existing data or reset checkpoints.
+
+### Permission requirement
+
+After inspection, present your findings and proposed changes.
+
+Then ask me explicitly:
+
+"Do you approve implementing the clickable news headline feature?"
+
+Wait for my approval before modifying any files or database schemas.
+
+After approval, implement only this feature and test that different headlines open their correct original publisher article pages.
