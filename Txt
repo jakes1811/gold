@@ -8,7 +8,431 @@ Your responsibility is to investigate the existing implementation, identify the 
 
 # IMPORTANT: STRICT APPROVAL WORKFLOW
 
-You MUST follow these three phases in order.
+You MUST follow these three phases in order.Optimized tool selection
+
+Read skill [python-fact-grounded-coding](file:///c%3A/Users/2000209445/.vscode/extensions/ms-python.vscode-pylance-2026.4.1/skills/python-fact-grounded-coding/SKILL.md?vscodeLinkType%3Dskill)
+
+Searched for regex `fetch_latest_news_for_windows|gold_sentiment_price|gold_news_sentiment|window_end|event_time|published_at` (`**/gold/**`), 200 results
+
+Searched for regex `gold_sentiment_price|Associated News|Sentiment|Gold Score|gold_news_sentiment` (`**/dashboard/**`), 115 results
+
+Searched for regex `event_time|published_at|ticker|symbol|sentiment` (`**/silver_news/**`), 200 results
+
+Searched for regex `event_time|published_at|ticker|symbol|sentiment` (`**/news_bronze/**`), 144 results
+
+Searched for regex `gold_job_v4|gold_storage|Gold V4|checkpoint` (`**/*.py`), 200 results
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/dap.py#380-380), lines 380 to 446
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_job_v4.py#35-35), lines 35 to 155
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_job_v4.py#220-220), lines 220 to 335
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_storage.py#1-1), lines 1 to 110
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_storage.py#340-340), lines 340 to 430
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/app.py#220-220), lines 220 to 270
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_job_v4.py#420-420), lines 420 to 466
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#170-170), lines 170 to 210
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#326-326), lines 326 to 365
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#440-440), lines 440 to 510
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/config/database.py)
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/config/settings.py#224-224), lines 224 to 270
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#210-210), lines 210 to 245
+
+Searched for regex `def _symbols|NEWS_TIME_COLUMN|ingested_at` (`**/gold/news_normalizer.py`), 4 results
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#55-55), lines 55 to 75
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#75-75), lines 75 to 100
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/news_normalizer.py#100-100), lines 100 to 125
+
+Configuring a Python Environment
+Completed with input: {
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "resourcePath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE"
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from config.database import get_connection\nfrom config.settings import PG_SCHEMA\n\nqueries = {\n\"schema_tables\": \"SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema=%s AND table_name LIKE 'gold_%' ORDER BY table_name, ordinal_position\",\n\"news_distribution\": \"SELECT (event_time AT TIME ZONE 'UTC')::date AS d, count(*) AS total, count(event_time) AS valid_event, count(*)-count(event_time) AS null_event, count(published_at) AS valid_published FROM fintel_gold.gold_news_sentiment GROUP BY 1 ORDER BY 1\",\n\"news_availability_symbol\": \"SELECT symbol, count(*) total, count(event_time) valid_event, count(published_at) valid_published, count(*) FILTER (WHERE event_time IS NULL AND published_at IS NULL) both_missing FROM fintel_gold.gold_news_sentiment GROUP BY symbol ORDER BY symbol\",\n\"integrated_health\": \"SELECT count(*) total, count(latest_headline) valid_headlines, count(*)-count(latest_headline) null_headlines, count(avg_sentiment) valid_sentiment, count(*)-count(avg_sentiment) null_sentiment, count(*) FILTER (WHERE article_count=0) zero_article_count FROM fintel_gold.gold_sentiment_price\",\n\"symbol_intersection\": \"SELECT 'news-stock_metrics' AS pair, count(DISTINCT n.symbol) n_symbols, count(DISTINCT s.symbol) s_symbols, count(DISTINCT n.symbol) FILTER (WHERE s.symbol IS NOT NULL) matched FROM fintel_gold.gold_news_sentiment n LEFT JOIN (SELECT DISTINCT symbol FROM fintel_gold.gold_stock_metrics) s USING(symbol)\",\n\"integrated_by_cutoff\": \"SELECT CASE WHEN window_end < TIMESTAMPTZ '2026-11-26 00:00:00+05:30' THEN 'before_2026-11-26' ELSE 'on_after_2026-11-26' END period, count(*) total, count(latest_headline) valid_headlines, count(*) FILTER (WHERE article_count=0) zero_article_count FROM fintel_gold.gold_sentiment_price GROUP BY 1 ORDER BY 1\",\n\"recent_news_samples\": \"SELECT article_id,symbol,headline,published_at,event_time,processed_at,sentiment,sentiment_score FROM fintel_gold.gold_news_sentiment ORDER BY processed_at DESC NULLS LAST LIMIT 20\",\n\"recent_integrated_nulls\": \"SELECT symbol,window_start,window_end,article_count,latest_headline,avg_sentiment,latest_news_time,price_last,computed_at FROM fintel_gold.gold_sentiment_price WHERE latest_headline IS NULL ORDER BY window_end DESC LIMIT 20\"\n}\nwith get_connection() as conn:\n    with conn.cursor() as cur:\n        for name, q in queries.items():\n            print(\"\\n==\", name, \"==\")\n            cur.execute(q, (PG_SCHEMA,) if name == \"schema_tables\" else None)\n            rows = cur.fetchall()\n            print(cur.description is not None and [d.name for d in cur.description])\n            for r in rows:\n                print(r)\n"
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from config.database import get_connection\n\nqueries = {\n\"schema_tables\": (\"SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema=%s AND table_name IN ('gold_alerts','gold_audit','gold_news_sentiment','gold_sentiment_price','gold_stock_metrics') ORDER BY table_name, ordinal_position\", (\"fintel_gold\",)),\n\"news_distribution\": (\"SELECT (event_time AT TIME ZONE 'UTC')::date AS d, count(*) AS total, count(event_time) AS valid_event, count(*)-count(event_time) AS null_event, count(published_at) AS valid_published FROM fintel_gold.gold_news_sentiment GROUP BY 1 ORDER BY 1\", None),\n\"news_availability_symbol\": (\"SELECT symbol, count(*) total, count(event_time) valid_event, count(published_at) valid_published, count(*) FILTER (WHERE event_time IS NULL AND published_at IS NULL) both_missing FROM fintel_gold.gold_news_sentiment GROUP BY symbol ORDER BY symbol\", None),\n\"integrated_health\": (\"SELECT count(*) total, count(latest_headline) valid_headlines, count(*)-count(latest_headline) null_headlines, count(avg_sentiment) valid_sentiment, count(*)-count(avg_sentiment) null_sentiment, count(*) FILTER (WHERE article_count=0) zero_article_count FROM fintel_gold.gold_sentiment_price\", None),\n\"symbol_intersection_news_stock\": (\"SELECT count(DISTINCT n.symbol) news_symbols, count(DISTINCT s.symbol) stock_symbols, count(DISTINCT n.symbol) FILTER (WHERE s.symbol IS NOT NULL) news_matched_to_stock FROM fintel_gold.gold_news_sentiment n LEFT JOIN (SELECT DISTINCT symbol FROM fintel_gold.gold_stock_metrics) s ON s.symbol=n.symbol\", None),\n\"symbol_intersection_news_integrated\": (\"SELECT count(DISTINCT n.symbol) news_symbols, count(DISTINCT i.symbol) integrated_symbols, count(DISTINCT n.symbol) FILTER (WHERE i.symbol IS NOT NULL) news_matched_to_integrated FROM fintel_gold.gold_news_sentiment n LEFT JOIN (SELECT DISTINCT symbol FROM fintel_gold.gold_sentiment_price) i ON i.symbol=n.symbol\", None),\n\"integrated_by_cutoff\": (\"SELECT CASE WHEN window_end < TIMESTAMPTZ '2026-11-26 00:00:00+00:00' THEN 'before_2026-11-26' ELSE 'on_after_2026-11-26' END period, count(*) total, count(latest_headline) valid_headlines, count(*) FILTER (WHERE article_count=0) zero_article_count FROM fintel_gold.gold_sentiment_price GROUP BY 1 ORDER BY 1\", None),\n\"recent_news_samples\": (\"SELECT article_id,symbol,headline,published_at,event_time,processed_at,sentiment,sentiment_score FROM fintel_gold.gold_news_sentiment ORDER BY processed_at DESC NULLS LAST LIMIT 20\", None),\n\"recent_integrated_nulls\": (\"SELECT symbol,window_start,window_end,article_count,latest_headline,avg_sentiment,latest_news_time,price_last,computed_at FROM fintel_gold.gold_sentiment_price WHERE latest_headline IS NULL ORDER BY window_end DESC LIMIT 20\", None)\n}\nwith get_connection() as conn:\n    with conn.cursor() as cur:\n        for name, (q, params) in queries.items():\n            print(\"\\n==\", name, \"==\")\n            cur.execute(q, params)\n            print([d.name for d in cur.description])\n            for r in cur.fetchall(): print(r)\n"
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/e28e03d9-16f0-4308-bc2a-7100631163ce/call_doiynUPFBB1ZZc3xxT6N3FVo__vscode-1795956468067/content.txt#1-1), lines 1 to 260
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from config.database import get_connection\nqueries = {\n\"coalesce_match_count\": \"WITH sw AS (SELECT DISTINCT symbol,window_start,window_end FROM fintel_gold.gold_stock_metrics) SELECT count(*) FROM sw s JOIN LATERAL (SELECT 1 FROM fintel_gold.gold_news_sentiment n WHERE n.symbol=s.symbol AND COALESCE(n.event_time,n.published_at) <= s.window_end ORDER BY COALESCE(n.event_time,n.published_at) DESC, n.processed_at DESC, n.article_id DESC LIMIT 1) m ON TRUE\",\n\"coalesce_by_symbol\": \"WITH sw AS (SELECT DISTINCT symbol,window_start,window_end FROM fintel_gold.gold_stock_metrics) SELECT s.symbol,count(*) matches FROM sw s JOIN LATERAL (SELECT 1 FROM fintel_gold.gold_news_sentiment n WHERE n.symbol=s.symbol AND COALESCE(n.event_time,n.published_at) <= s.window_end ORDER BY COALESCE(n.event_time,n.published_at) DESC, n.processed_at DESC, n.article_id DESC LIMIT 1) m ON TRUE GROUP BY s.symbol ORDER BY s.symbol\",\n\"timestamp_actual_latest\": \"SELECT symbol, published_at, event_time, processed_at, published_at-event_time AS published_minus_event FROM fintel_gold.gold_news_sentiment WHERE event_time IS NOT NULL ORDER BY event_time DESC LIMIT 15\",\n\"historical_samples\": \"SELECT symbol, published_at, event_time, processed_at, headline FROM fintel_gold.gold_news_sentiment WHERE event_time IS NULL ORDER BY published_at DESC LIMIT 20\",\n\"current_sql_match_count\": \"WITH sw AS (SELECT DISTINCT symbol,window_start,window_end FROM fintel_gold.gold_stock_metrics) SELECT count(*) FROM sw s JOIN LATERAL (SELECT 1 FROM fintel_gold.gold_news_sentiment n WHERE n.symbol=s.symbol AND n.event_time <= s.window_end ORDER BY n.event_time DESC,n.processed_at DESC,n.article_id DESC LIMIT 1) m ON TRUE\",\n\"integrated_recent_samples\": \"SELECT symbol,window_start,window_end,article_count,latest_headline,avg_sentiment,latest_news_time,computed_at FROM fintel_gold.gold_sentiment_price ORDER BY window_end DESC LIMIT 30\"\n}\nwith get_connection() as conn:\n    with conn.cursor() as cur:\n        for name,q in queries.items():\n            print(\"\\n==\",name,\"==\")\n            cur.execute(q)\n            print([d.name for d in cur.description])\n            for r in cur.fetchall(): print(r)\n"
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/e28e03d9-16f0-4308-bc2a-7100631163ce/call_jk6t9xGOIk8ftttcDSphzBXa__vscode-1795956468069/content.txt)
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from config.database import get_connection\nqueries = {\n\"current_sql_match_count\": \"WITH sw AS (SELECT DISTINCT symbol,window_start,window_end FROM fintel_gold.gold_stock_metrics) SELECT count(*) FROM sw s JOIN LATERAL (SELECT 1 FROM fintel_gold.gold_news_sentiment n WHERE n.symbol=s.symbol AND n.event_time <= s.window_end ORDER BY n.event_time DESC,n.processed_at DESC,n.article_id DESC LIMIT 1) m ON TRUE\",\n\"event_matches_asof\": \"WITH sw AS (SELECT DISTINCT symbol,window_start,window_end FROM fintel_gold.gold_stock_metrics) SELECT s.symbol,count(*) FROM sw s JOIN LATERAL (SELECT 1 FROM fintel_gold.gold_news_sentiment n WHERE n.symbol=s.symbol AND n.event_time <= s.window_end ORDER BY n.event_time DESC,n.processed_at DESC,n.article_id DESC LIMIT 1) m ON TRUE GROUP BY s.symbol ORDER BY s.symbol\",\n\"integrated_latest\": \"SELECT symbol,window_start,window_end,article_count,latest_headline,avg_sentiment,latest_news_time,computed_at FROM fintel_gold.gold_sentiment_price ORDER BY window_end DESC LIMIT 30\",\n\"news_timestamp_ranges\": \"SELECT count(*) total, min(published_at) min_published, max(published_at) max_published, min(event_time) min_event, max(event_time) max_event, count(processed_at) valid_processed FROM fintel_gold.gold_news_sentiment\"\n}\nwith get_connection() as conn:\n    with conn.cursor() as cur:\n        for name,q in queries.items():\n            print(\"\\n==\",name,\"==\")\n            cur.execute(q)\n            print([d.name for d in cur.description])\n            for r in cur.fetchall(): print(r)\n"
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/e28e03d9-16f0-4308-bc2a-7100631163ce/call_eZef3bfLzUKFZuW7R0nX2iIO__vscode-1795956468071/content.txt)
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000200945\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from datetime import datetime\nfrom gold.gold_storage import fetch_latest_news_for_windows\n\nnaive_start = datetime(2026,11,27,12,19)\naive_end = datetime(2026,11,27,12,24)\nrows = [{\"symbol\":\"TATASTEEL\",\"window_start\":naive_start,\"window_end\":naive_end}]\nresult = fetch_latest_news_for_windows(rows)\nprint(result)\nif result:\n    print(\"returned_start_type\", type(result[0][\"window_start\"]), repr(result[0][\"window_start\"]))\n    print(\"naive_start_type\", type(naive_start), repr(naive_start))\n    print(\"same_key_equality\", result[0][\"symbol\"] == rows[0][\"symbol\"] and result[0][\"window_start\"] == naive_start)\n"
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from datetime import datetime\nfrom gold.gold_storage import fetch_latest_news_for_windows\n\nnaive_start = datetime(2026,11,27,12,19)\naive_end = datetime(2026,11,27,12,24)\nrows = [{\"symbol\":\"TATASTEEL\",\"window_start\":naive_start,\"window_end\":naive_end}]\nresult = fetch_latest_news_for_windows(rows)\nprint(result)\nif result:\n    print(\"returned_start_type\", type(result[0][\"window_start\"]), repr(result[0][\"window_start\"]))\n    print(\"naive_start_type\", type(naive_start), repr(naive_start))\n    print(\"same_key_equality\", result[0][\"symbol\"] == rows[0][\"symbol\"] and result[0][\"window_start\"] == naive_start)\n"
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "workingDirectory": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "timeout": 30000,
+  "codeSnippet": "from datetime import datetime, timezone\nfrom gold.gold_storage import fetch_latest_news_for_windows\n\nstock_rows = [{\"symbol\":\"TATASTEEL\",\"window_start\":datetime(2026,11,27,12,19),\"window_end\":datetime(2026,11,27,12,24)}]\nresult = fetch_latest_news_for_windows(stock_rows)\nprint(result)\nif result:\n    print(\"returned_start_type\", type(result[0][\"window_start\"]), repr(result[0][\"window_start\"]))\n    print(\"naive_start_type\", type(stock_rows[0][\"window_start\"]), repr(stock_rows[0][\"window_start\"]))\n    print(\"equality\", result[0][\"window_start\"] == stock_rows[0][\"window_start\"])\n"
+}
+
+Searched for regex `spark.sql.session.timeZone|SparkSession|ingested_at|NEWS_TIME_COLUMN` (`**/config/settings.py`), 3 results
+
+Searched for regex `def load\(|read_sql|psycopg|gold_sentiment_price` (`**/dashboard/dap.py`), 13 results
+
+Searched for regex `event_time.*isNotNull|coalesce.*published_at|published_at.*coalesce` (`**/gold/**`), 4 results
+
+Searched for regex `ingested_at|publication_timestamp|processed_at` (`**/silver_news/src/**`), 19 results
+
+Searched for regex `session.timeZone|TIME_ZONE|WATERMARK|WINDOW_DURATION` (`**/*.py`), 37 results
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/dap.py#248-248), lines 248 to 258
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/dap.py#258-258), lines 258 to 268
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/dap.py#205-205), lines 205 to 228
+
+# 1. Project data flow
+
+1. RSS/market producers publish records to Kafka.
+2. Silver news extracts canonical symbols and computes FinBERT sentiment.
+3. Gold V4 normalizes news and stock streams.
+4. Stock ticks generate 5-minute windows.
+5. Gold V4 writes:
+   - `gold_stock_metrics`
+   - `gold_news_sentiment`
+   - `gold_sentiment_price`
+   - `gold_alerts`
+   - `gold_audit`
+6. PostgreSQL lookup joins news to stock windows.
+7. Streamlit reads `gold_sentiment_price` and displays the integrated records.
+
+# 2. Actual root cause
+
+There are **two confirmed integration defects**:
+
+1. **Primary defect: aware/naive datetime keys do not match**
+   - PostgreSQL returns `window_start` as timezone-aware UTC.
+   - Spark-collected `window_start` values are naive.
+   - `_process_integrated_batch()` builds `news_by_key` using aware PostgreSQL timestamps.
+   - It then attempts lookup using naive Spark timestamps.
+   - These timestamps compare unequal, so the fetched news is discarded.
+
+I verified this directly:
+
+```text
+PostgreSQL result: 2026-11-27 12:19:00+00:00
+Spark value:       2026-11-27 12:19:00
+Equality:          False
+```
+
+Consequently, `gold_sentiment_price` contains 3,679 rows, but:
+
+- 3,679 have NULL headlines
+- 3,679 have NULL sentiment
+- 3,679 have zero article count
+
+This is why the dashboard is showing exactly the symptoms reported.
+
+2. **The lookup SQL only considers `event_time`**
+   - Historical records use `published_at` but have NULL `event_time`.
+   - The lateral join at `gold_storage.fetch_latest_news_for_windows()` excludes those records.
+   - New records with valid `event_time` can match, but they are lost because of the datetime-key mismatch.
+
+# 3. Supporting code evidence
+
+### gold_storage.py
+
+Function: `fetch_latest_news_for_windows()`
+
+```python
+news.event_time <= stock_window.window_end
+```
+
+And:
+
+```sql
+WHERE symbol = s.symbol
+  AND event_time <= s.window_end
+ORDER BY event_time DESC, processed_at DESC, article_id DESC
+```
+
+This confirmed flaw prevents fallback to `published_at`.
+
+### gold_storage.py
+
+The `_normalize_timestamp()` function converts Spark input timestamps to aware UTC:
+
+```python
+if value.tzinfo is None:
+    return value.replace(tzinfo=timezone.utc)
+```
+
+However, the returned PostgreSQL `window_start` is also aware, while the original stock record remains naive.
+
+### gold_job_v4.py
+
+Function: `_process_integrated_batch()`
+
+```python
+news_by_key = {
+    (item["symbol"], item["window_start"]): item
+    for item in latest_news
+}
+```
+
+It later performs:
+
+```python
+news = news_by_key.get(
+    (record["symbol"], record["window_start"]),
+    {}
+)
+```
+
+The two datetime representations are not the same type.
+
+### gold_job_v4.py
+
+Function: `_build_news_events()`
+
+```python
+.where(F.col("event_time").isNotNull())
+```
+
+This excludes articles whose only valid timestamp is `published_at` from the news stream.
+
+### news_normalizer.py
+
+The normalizer deliberately does not substitute `published_at`:
+
+```python
+# Do not replace missing event_time with published_at.
+```
+
+It also explicitly notes that rows without `event_time` are excluded.
+
+### gold_job_v4.py
+
+The Gold table currently stores only the latest article:
+
+```python
+"article_count": 1 if article_id is not None else 0
+"avg_sentiment": news.get("avg_sentiment")
+"min_sentiment": news.get("min_sentiment")
+```
+
+`gold_storage.fetch_latest_news_for_windows()` returns only one article, so these are not genuine window aggregates.
+
+# 4. Historical data issue
+
+Database facts:
+
+- 102 news records exist.
+- 89 historical records have `published_at` but NULL `event_time`.
+- 13 recent records have valid `event_time`.
+- Every news symbol intersects with the stock and integrated symbols.
+- No records have both timestamps missing.
+
+The November 26 update is relevant, but it did not create the aware/naive key mismatch.
+
+The updated normalizer should start using `published_at` as a fallback for future records. Historical PostgreSQL records already contain valid `published_at`, so they can be recovered without estimated timestamps.
+
+# 5. Other issues discovered
+
+- No symbol mismatch: all 13 news symbols exist in both stock and integrated tables.
+- The dashboard SQL and column mappings are correct.
+- `gold_sentiment_price` is the table used by “Integrated News & Price”.
+- The dashboard does not silently filter these records incorrectly.
+- Gold processing, not Streamlit transformation, is the confirmed source of the NULL fields.
+- No `window_end` estimation is needed because both timestamps are missing in only 0 of 102 records.
+- Timezone storage is consistently UTC at the database and Spark session levels.
+
+# 6. Proposed solution
+
+After approval, I recommend:
+
+1. Fix the integrated key construction by normalizing both timestamps to timezone-aware UTC in the same representation.
+2. Change `_build_news_events()` to calculate:
+   `match_time = COALESCE(event_time, published_at)`
+   while retaining both original columns.
+3. Change the normalizer so that it stores a separate matching timestamp rather than overwriting `event_time`.
+4. Change the PostgreSQL lateral join to:
+   `COALESCE(event_time, published_at) <= window_end`.
+5. Add deterministic ordering:
+   - effective timestamp descending
+   - `processed_at` descending
+   - `article_id` descending
+6. Preserve the existing table names and conflict keys.
+7. Do not use `window_end` for records where both timestamps are missing.
+8. Optionally add match-quality metadata during implementation, but only with schema approval.
+9. Improve article aggregation so `article_count`, `avg_sentiment`, and `min_sentiment` represent real same-symbol articles within the stock window, if this is in scope.
+
+# 7. Historical recovery plan
+
+The safest plan is:
+
+1. Keep existing PostgreSQL records unchanged initially.
+2. Fix the timestamp fallback and datetime-key logic.
+3. Refresh `gold_sentiment_price` for existing stock windows using read-only stock-window data.
+4. Use an additive upsert so stock metrics and existing records remain intact.
+5. Do not reset any Spark checkpoint.
+6. Do not use destructive database operations.
+
+# 8. Risks
+
+- Estimated timestamps would be scientifically unsafe and could introduce look-ahead bias.
+- Fallback timestamps can associate older articles with later stock windows; limit matching to `published_at`/`event_time` and avoid stock-window estimation.
+- Refreshing historical integrated records may alter historical correlations.
+- Resetting checkpoints could duplicate or reprocess stock/news records.
+- Aggregation changes could alter existing dashboard semantics.
+
+# 9. Validation plan
+
+I would validate:
+
+- `gold_sentiment_price.article_count > 0`
+- Headlines and sentiment are populated
+- Aware/naive timestamp key equality
+- Historical fallback matches use `published_at`
+- Symbol values remain canonical
+- Recent event-based matches remain correct
+- Stock metrics, alerts, audit, and Gold news records remain unchanged
+- Dashboard shows expected news and sentiment for recent and historical windows
+
+## Diagnostic SQL
+
+### A. Timestamp distribution
+
+```sql
+SELECT
+    (event_time AT TIME ZONE 'UTC')::date AS record_date,
+    count(*) AS total_records,
+    count(event_time) AS valid_event_time,
+    count(*) - count(event_time) AS null_event_time
+FROM fintel_gold.gold_news_sentiment
+GROUP BY 1
+ORDER BY 1;
+```
+
+### B. Timestamp availability by symbol
+
+```sql
+SELECT
+    symbol,
+    count(*) AS total,
+    count(event_time) AS valid_event_time,
+    count(published_at) AS valid_published_at,
+    count(*) FILTER (
+        WHERE event_time IS NULL AND published_at IS NULL
+    ) AS both_missing
+FROM fintel_gold.gold_news_sentiment
+GROUP BY symbol
+ORDER BY symbol;
+```
+
+### C. Symbol intersection
+
+```sql
+SELECT
+    count(DISTINCT n.symbol) AS news_symbols,
+    count(DISTINCT s.symbol) AS stock_symbols,
+    count(DISTINCT n.symbol) FILTER (
+        WHERE s.symbol IS NOT NULL
+    ) AS matched_symbols
+FROM fintel_gold.gold_news_sentiment n
+LEFT JOIN (
+    SELECT DISTINCT symbol
+    FROM fintel_gold.gold_stock_metrics
+) s ON s.symbol = n.symbol;
+```
+
+### D. Integrated health
+
+```sql
+SELECT
+    count(*) AS total,
+    count(latest_headline) AS valid_headlines,
+    count(*) - count(latest_headline) AS null_headlines,
+    count(avg_sentiment) AS valid_sentiment,
+    count(*) - count(avg_sentiment) AS null_sentiment,
+    count(*) FILTER (WHERE article_count = 0) AS zero_article_count
+FROM fintel_gold.gold_sentiment_price;
+```
+
+### E. Historical versus recent integration
+
+```sql
+SELECT
+    CASE
+        WHEN window_end < TIMESTAMPTZ '2026-11-26 00:00:00+00:00'
+        THEN 'before_2026-11-26'
+        ELSE 'on_or_after_2026-11-26'
+    END AS period,
+    count(*) AS total,
+    count(latest_headline) AS valid_headlines,
+    count(*) FILTER (WHERE article_count = 0) AS zero_article_count
+FROM fintel_gold.gold_sentiment_price
+GROUP BY 1
+ORDER BY 1;
+```
+
+**I have completed the inspection and identified the proposed fixes. Do you approve me making these changes? I will not modify any files, database records, schemas, or checkpoints until you explicitly approve.**
 
 **PHASE 1 – INSPECT AND ANALYZE ONLY**
 
