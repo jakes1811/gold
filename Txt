@@ -1,21 +1,44 @@
-SELECT
-    DATE(published_at) AS news_date,
-    COUNT(*) AS total_records,
-    COUNT(event_time) AS valid_event_time,
-    COUNT(*) FILTER (
-        WHERE event_time IS NULL
-    ) AS null_event_time
-FROM fintel_gold.gold_news_sentiment
-GROUP BY DATE(published_at)
-ORDER BY news_date;
+"2026-06-08"	1	0	1
+"2026-06-15"	1	0	1
+"2026-07-17"	1	0	1
+"2026-08-18"	1	0	1
+"2026-08-20"	1	0	1
+"2026-08-27"	1	0	1
+"2026-08-31"	1	0	1
+"2026-10-08"	1	0	1
+"2026-10-11"	1	0	1
+"2026-10-17"	1	0	1
+"2026-10-23"	1	0	1
+"2026-10-26"	1	0	1
+"2026-10-27"	1	0	1
+"2026-10-29"	1	0	1
+"2026-10-30"	2	0	2
+"2026-11-01"	1	0	1
+"2026-11-03"	2	0	2
+"2026-11-04"	1	0	1
+"2026-11-05"	1	0	1
+"2026-11-06"	2	0	2
+"2026-11-09"	3	0	3
+"2026-11-10"	1	0	1
+"2026-11-11"	6	0	6
+"2026-11-12"	7	0	7
+"2026-11-13"	4	0	4
+"2026-11-16"	2	0	2
+"2026-11-17"	14	0	14
+"2026-11-18"	4	0	4
+"2026-11-19"	5	0	5
+"2026-11-21"	1	0	1
+"2026-11-23"	8	0	8
+"2026-11-24"	8	0	8
+"2026-11-25"	4	1	3
+"2026-11-26"	5	5	0
+"2026-11-27"	7	7	0
 
-SELECT
-    DATE(published_at) AS news_date,
-    COUNT(*) AS total_records,
-    COUNT(*) FILTER (
-        WHERE event_time IS NULL
-    ) AS null_event_time
-FROM fintel_gold.gold_news_sentiment
-WHERE published_at >= CURRENT_DATE - INTERVAL '7 days'
-GROUP BY DATE(published_at)
-ORDER BY news_date;
+
+
+
+"2026-11-23"	8	8
+"2026-11-24"	8	8
+"2026-11-25"	4	3
+"2026-11-26"	5	0
+"2026-11-27"	7	0
