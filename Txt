@@ -1,16 +1,41 @@
-SELECT column_name, data_type
-FROM information_schema.columns
-WHERE table_schema = 'fintel_gold'
-  AND table_name = 'gold_news_sentiment'
-ORDER BY ordinal_position;
+"article_id"	"text"
+"symbol"	"character varying"
+"headline"	"text"
+"source"	"text"
+"published_at"	"timestamp with time zone"
+"sentiment"	"character varying"
+"sentiment_score"	"double precision"
+"positive_score"	"double precision"
+"negative_score"	"double precision"
+"neutral_score"	"double precision"
+"processed_at"	"timestamp with time zone"
+"event_time"	"timestamp with time zone"
 
-SELECT *
-FROM fintel_gold.gold_news_sentiment
-LIMIT 10;
 
-SELECT
-    symbol,
-    COUNT(*) AS news_count
-FROM fintel_gold.gold_news_sentiment
-GROUP BY symbol
-ORDER BY symbol;
+
+"53136b844f8f768203e5ab364f8acc7d8b8429d2329a9536069bb24441648f0a"	"ICICIBANK"	"ICICI Bank Share Price Declines 3.32 Percent; ICICI Reverses from 52-week Highs, NSE Nifty Drops 450 Points - TopNews"	"TopNews"	"2026-11-24 13:51:15+05:30"	"negative"	-0.9507317496463656	0.012743477709591389	0.963475227355957	0.02378123067319393	"2026-11-24 15:51:30.656+05:30"	
+"5d9788b7de2b1a9fc983d914cfed125bb3cf6956d72cafd3b9e83fd9baa8ec30"	"TATASTEEL"	"Tata Steel, APL Apollo shares tumble as ₹28,000 crore asset deal raises funding concerns - ET Infra"	"ET Infra"	"2026-11-24 15:00:15+05:30"	"negative"	-0.9494635881856084	0.009696382097899914	0.9591599702835083	0.031143702566623688	"2026-11-24 15:51:30.656+05:30"	
+"ecad9b6682d721fe9b38840ea6268fb48de4237e24e23b36fa9e42dacd3aa787"	"COALINDIA"	"Mahanadi Coalfields, Coal India's Subsidiary, Files Final IPO Prospectus with Registrar of Companies - Kalkine Media"	"Kalkine Media"	"2026-11-24 12:39:00+05:30"	"neutral"	0.0036573391407728195	0.024707574397325516	0.021050235256552696	0.9542422294616699	"2026-11-24 15:51:30.656+05:30"	
+"51a78e4c8902ff1d192113b4427ca206b3e7b99a66cd24284c7e6c48d0955a46"	"ADANIENT"	"Adani Enterprises incorporates Nashik Phata Road Ltd for NH-60 flyover - scanx.trade"	"scanx.trade"	"2026-11-24 04:13:36+05:30"	"neutral"	0.038649238646030426	0.050653234124183655	0.012003995478153229	0.9373428225517273	"2026-11-24 15:51:30.656+05:30"	
+"3ab154f7367b9aace3cff809c3ba64d16a488cc2406803e789408dc4cfad3a5b"	"HDFCBANK"	"HDFC Bank, ICICI Bank shares trade at a discount to global peers despite rally: Jefferies - The Economic Times"	"The Economic Times"	"2026-11-25 16:33:37+05:30"	"neutral"	0.09485489130020142	0.13224489986896515	0.03739000856876373	0.8303650617599487	"2026-11-25 17:26:31.681+05:30"	
+"3ab154f7367b9aace3cff809c3ba64d16a488cc2406803e789408dc4cfad3a5b"	"ICICIBANK"	"HDFC Bank, ICICI Bank shares trade at a discount to global peers despite rally: Jefferies - The Economic Times"	"The Economic Times"	"2026-11-25 16:33:37+05:30"	"neutral"	0.09485489130020142	0.13224489986896515	0.03739000856876373	0.8303650617599487	"2026-11-25 17:26:31.681+05:30"	
+"62617ae6337eb0d1b9180d24dc74db861c90f1f5b5416e57324d86ddbeec3d7e"	"TATASTEEL"	"Brokerages cut APL Apollo Tubes targets over debt, earnings after Tata Steel deal - FlipItMoney"	"FlipItMoney"	"2026-11-25 17:03:24+05:30"	"negative"	-0.8899475540965796	0.021157899871468544	0.9111054539680481	0.06773661822080612	"2026-11-25 17:26:31.681+05:30"	
+"56313a17f769758b0d93e7887762d386eecec2d834419ba9309817b41de4d666"	"INFY"	"Zaggle Prepaid Secures 5-Year Agreement With Infosys For Employee Expense Management Solutions - Sahi"	"Sahi"	"2026-11-26 20:51:26+05:30"	"positive"	0.9129490880295634	0.921812891960144	0.008863803930580616	0.06932324171066284	"2026-11-27 17:03:40.979+05:30"	"2026-11-26 20:53:11.352361+05:30"
+"4a1e58109648f5d432af9549e9584d84a5b0f3387edbaa5a8adef89206c6f220"	"TATASTEEL"	"Tata Steel and Promoters of APL Apollo Enter into a Comprehensive Agreement to Build an Indian Steel Tubes and Colour Coated Products Powerhouse Targeting 15.5 Million Tonnes of Capacity. - CXO Digitalpulse"	"CXO Digitalpulse"	"2026-11-24 17:20:32+05:30"	"positive"	0.8129864744842052	0.8204626441001892	0.007476169615983963	0.17206114530563354	"2026-11-24 17:44:51.873+05:30"	
+"0c1e1d017031315cc99a006e55ff9c2abe5d35e89df8e2c7cd8f85f872883493"	"SUNPHARMA"	"Sun Pharmaceutical Industries Downgraded to Sell Amid Technical and Financial Concerns - MarketsMojo"	"MarketsMojo"	"2026-11-25 21:42:56+05:30"	"negative"	-0.8902854910120368	0.013430417515337467	0.9037159085273743	0.08285371959209442	"2026-11-26 17:53:26.359+05:30"	"2026-11-26 17:43:33.261594+05:30"
+
+
+
+"ADANIENT"	5
+"BAJFINANCE"	8
+"BHARTIARTL"	8
+"COALINDIA"	8
+"HDFCBANK"	7
+"ICICIBANK"	10
+"INFY"	9
+"ITC"	4
+"RELIANCE"	7
+"SBIN"	6
+"SUNPHARMA"	4
+"TATASTEEL"	19
+"TCS"	7
