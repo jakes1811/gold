@@ -1,11 +1,16 @@
-Make news headlines clickable in my FinTel Streamlit dashboard.
-
-- Preserve the original article URL from Silver through Gold into PostgreSQL.
-- Add a nullable `url` column to `gold_news_sentiment`.
-- Recover existing URLs by matching `article_id` with Silver Parquet files.
-- Update `dashboard/dap.py` so clicking a headline opens the exact article in a new tab.
-- If a URL is missing or invalid, show plain text.
-
-Do not change existing sentiment, stock metrics, alerts, or dashboard functionality. Do not delete data or reset checkpoints.
-
-Test historical URL recovery, future ingestion, and headline links. Report modified files and test results.
+SELECT
+    table_name,
+    column_name,
+    data_type
+FROM information_schema.columns
+WHERE table_schema = 'fintel_gold'
+  AND table_name IN (
+      'gold_news_sentiment',
+      'gold_stock_metrics',
+      'gold_sentiment_price'
+  )
+  AND data_type IN (
+      'timestamp without time zone',
+      'timestamp with time zone'
+  )
+ORDER BY table_name, ordinal_position;
