@@ -1,10 +1,55 @@
-"gold_news_sentiment"	"published_at"	"timestamp with time zone"
-"gold_news_sentiment"	"processed_at"	"timestamp with time zone"
-"gold_news_sentiment"	"event_time"	"timestamp with time zone"
-"gold_sentiment_price"	"window_start"	"timestamp with time zone"
-"gold_sentiment_price"	"window_end"	"timestamp with time zone"
-"gold_sentiment_price"	"latest_news_time"	"timestamp with time zone"
-"gold_sentiment_price"	"computed_at"	"timestamp with time zone"
-"gold_stock_metrics"	"window_start"	"timestamp with time zone"
-"gold_stock_metrics"	"window_end"	"timestamp with time zone"
-"gold_stock_metrics"	"computed_at"	"timestamp with time zone"
+1\. Check PostgreSQL timezone
+
+```sql
+SHOW TIME ZONE;
+
+SELECT
+    CURRENT_TIMESTAMP AS database_session_time,
+    CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS utc_time,
+    CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Kolkata' AS ist_time;
+```
+
+2\. Gold Stock Metrics
+
+```sql
+SELECT
+    symbol,
+    window_start,
+    window_end,
+    computed_at,
+    computed_at AT TIME ZONE 'UTC' AS computed_utc,
+    computed_at AT TIME ZONE 'Asia/Kolkata' AS computed_ist
+FROM fintel_gold.gold_stock_metrics
+ORDER BY computed_at DESC
+LIMIT 5;
+```
+
+3\. Gold Sentiment Price
+
+```sql
+SELECT
+    symbol,
+    window_start,
+    window_end,
+    latest_news_time,
+    computed_at,
+    computed_at AT TIME ZONE 'UTC' AS computed_utc,
+    computed_at AT TIME ZONE 'Asia/Kolkata' AS computed_ist
+FROM fintel_gold.gold_sentiment_price
+ORDER BY computed_at DESC
+LIMIT 5;
+```
+
+4\. Gold News Sentiment
+
+```sql
+SELECT
+    headline,
+    published_at,
+    published_at AT TIME ZONE 'UTC' AS published_utc,
+    published_at AT TIME ZONE 'Asia/Kolkata' AS published_ist,
+    processed_at
+FROM fintel_gold.gold_news_sentiment
+ORDER BY processed_at DESC
+LIMIT 5;
+```
