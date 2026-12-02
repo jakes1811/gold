@@ -1,16 +1,10 @@
-SELECT
-    table_name,
-    column_name,
-    data_type
-FROM information_schema.columns
-WHERE table_schema = 'fintel_gold'
-  AND table_name IN (
-      'gold_news_sentiment',
-      'gold_stock_metrics',
-      'gold_sentiment_price'
-  )
-  AND data_type IN (
-      'timestamp without time zone',
-      'timestamp with time zone'
-  )
-ORDER BY table_name, ordinal_position;
+"gold_news_sentiment"	"published_at"	"timestamp with time zone"
+"gold_news_sentiment"	"processed_at"	"timestamp with time zone"
+"gold_news_sentiment"	"event_time"	"timestamp with time zone"
+"gold_sentiment_price"	"window_start"	"timestamp with time zone"
+"gold_sentiment_price"	"window_end"	"timestamp with time zone"
+"gold_sentiment_price"	"latest_news_time"	"timestamp with time zone"
+"gold_sentiment_price"	"computed_at"	"timestamp with time zone"
+"gold_stock_metrics"	"window_start"	"timestamp with time zone"
+"gold_stock_metrics"	"window_end"	"timestamp with time zone"
+"gold_stock_metrics"	"computed_at"	"timestamp with time zone"
