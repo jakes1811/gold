@@ -1,0 +1,175 @@
+
+####################################################################################################
+                 FINTEL INCREMENTAL NEWS SEARCH
+####################################################################################################
+
+COMPANY 1/13: RELIANCE
+RSS candidates retrieved: 33
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 2/13: TCS
+RSS candidates retrieved: 30
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 3/13: INFY
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 4/13: HDFCBANK
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 5/13: ICICIBANK
+RSS candidates retrieved: 38
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 6/13: TATASTEEL
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 2
+
+----------------------------------------------------------------------------------------------------
+                 SELECTED LATEST VALID FINANCIAL NEWS
+----------------------------------------------------------------------------------------------------
+
+Company       : Tata Steel
+Symbol        : TATASTEEL
+Headline      : Tata Steel Joint Venture mjunction Incorporates MJ Coal Exchange With ₹10 Lakh Capital - Sahi
+Publisher     : Sahi
+Retrieved Via : Google News RSS
+Published     : Thu, 03 Dec 2026 16:43:26 GMT
+Published UTC : 2026-12-03T16:43:26+00:00
+Article URL   : https://news.google.com/rss/articles/CBMisAFBVV95cUxOeVFlM0hWUUFFLThkdk5wYXNQQm03cGNCTi13RVpoTk5EM1FVRmlrampPbjItem1aZUM3M2ZNNWdXeWdNZWt3eWdsNVJGTFR2MG1sRHl5bnJmcllWcm92SXNkYkl1RlBOWHhYNkE3M2VNMkN5Q2M4c3FITEpsRkwtTGJxRjE5c2VLTEVyWURnNHFyUzRIZnNZYVlSdHd5dmw3X2pnWDgwM0ROOWdpcmV0Yg?oc=5
+
+Description   : <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOeVFlM0hWUUFFLThkdk5wYXNQQm03cGNCTi13RVpoTk5EM1FVRmlrampPbjItem1aZUM3M2ZNNWdXeWdNZWt3eWdsNVJGTFR2MG1sRHl5bnJmcllWcm92SXNkYkl1RlBOWHhYNkE3M2VNMkN5Q2M4c3FITEpsRkwtTGJxRjE5c2VLTEVyWURnNHFyUzRIZnNZYVlSdHd5dmw3X2pnWDgwM0ROOWdpcmV0Yg?oc=5" target="_blank">Tata Steel Joint Venture mjunction Incorporates MJ Coal Exchange With ₹10 Lakh Capital</a>&nbsp;&nbsp;<font color="#6f6f6f">Sahi</font>
+
+News Category : business_developments
+Quality Score : 5
+Filter Status : ACCEPTED
+Reason        : Meaningful financial news signals identified
+----------------------------------------------------------------------------------------------------
+STATUS : NEW VALID ARTICLE FOUND
+
+COMPANY 7/13: SBIN
+RSS candidates retrieved: 33
+Articles newer than checkpoint: 1
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 8/13: ITC
+RSS candidates retrieved: 20
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 9/13: SUNPHARMA
+[FETCH FAILED] SUNPHARMA: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Sun+Pharmaceutical%22%29+%28earnings+OR+revenue+OR+profit+OR+%22financial+results%22+OR+acquisition+OR+contract+OR+expansion+OR+investment+OR+dividend+OR+fundraising+OR+regulatory+OR+order+OR+partnership+OR+merger+OR+debt+OR+%22market+share%22+OR+analyst+OR+brokerage+OR+%22target+price%22+OR+%22shares+rise%22+OR+%22shares+fall%22%29+after%3A2026-12-02&hl=en-IN&gl=IN&ceid=IN%3Aen
+
+COMPANY 10/13: BHARTIARTL
+RSS candidates retrieved: 42
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 11/13: ADANIENT
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 12/13: COALINDIA
+[FETCH FAILED] COALINDIA: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%28%22Coal+India%22%29+%28earnings+OR+revenue+OR+profit+OR+%22financial+results%22+OR+acquisition+OR+contract+OR+expansion+OR+investment+OR+dividend+OR+fundraising+OR+regulatory+OR+order+OR+partnership+OR+merger+OR+debt+OR+%22market+share%22+OR+analyst+OR+brokerage+OR+%22target+price%22+OR+%22shares+rise%22+OR+%22shares+fall%22%29+after%3A2026-12-02&hl=en-IN&gl=IN&ceid=IN%3Aen
+
+COMPANY 13/13: BAJFINANCE
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+
+
+####################################################################################################
+                 INCREMENTAL SEARCH SUMMARY
+####################################################################################################
+Companies Configured : 13
+Successful Searches  : 11
+New Valid Articles   : 1
+####################################################################################################
+[TIMER END] RSS News Search | Duration: 22.548s | Status: success
+
+========== SEARCH RESULTS ==========
+Articles selected: 1
+Successful companies: 11
+
+[TIMER START] Article Processing and Publishing
+[NO NEW NEWS] RELIANCE | Checkpoint updated.
+[NO NEW NEWS] TCS | Checkpoint updated.
+[NO NEW NEWS] INFY | Checkpoint updated.
+[NO NEW NEWS] HDFCBANK | Checkpoint updated.
+[NO NEW NEWS] ICICIBANK | Checkpoint updated.
+[NEW ARTICLE] f1b9753798e519ddfab760e27271cb7f8319073018fcde027c5de9fbc27cddda | Topic: raw-news-events | Partition: 0 | Offset: 4
+[STATE UPDATED] TATASTEEL | Tata Steel Joint Venture mjunction Incorporates MJ Coal Exchange With ₹10 Lakh Capital - Sahi
+[NO NEW NEWS] SBIN | Checkpoint updated.
+[NO NEW NEWS] ITC | Checkpoint updated.
+[NO NEW NEWS] BHARTIARTL | Checkpoint updated.
+[NO NEW NEWS] ADANIENT | Checkpoint updated.
+[NO NEW NEWS] BAJFINANCE | Checkpoint updated.
+[TIMER END] Article Processing and Publishing | Duration: 0.427s | Status: success
+
+[TIMER START] State Summary and Metrics Reporting
+
+========== FINTEL NEWS STATE ==========
+Companies with checkpoints : 13
+Companies with latest news : 13
+
+Latest stored news:
+RELIANCE: Reliance Industries receives ₹1.40 crore GST penalty in Jamnagar - scanx.trade
+TCS: Tata Consultancy Services (NSE: TCS) Price Target 2026: Consensus, Q2 FY27 Drivers and Risks - Kalkine India
+INFY: Infosys Q4 FY26 Results: Audited Financials, Net Profit ₹8,509 Crore, Revenue ₹46,402 Crore - scanx.trade
+HDFCBANK: News18 concludes four-city Rising Bharat Summit in partnership with HDFC Bank - BMI
+ICICIBANK: ICICI Bank, Kotak Favoured For Lower LDRs As Deposit Costs Rise, Says Goldman Sachs | Check Target Prices - NDTV Profit
+TATASTEEL: Tata Steel Joint Venture mjunction Incorporates MJ Coal Exchange With ₹10 Lakh Capital - Sahi
+SBIN: ICICI Bank, RIL, SBI: Jefferies Names 10 Stocks To Buy As India Defies A 20-Year Earnings Trend - NDTV Profit
+ITC: Frontline Corporation Ltd inks logistics agreement with ITC Ltd - EquityBulls
+SUNPHARMA: Sun Pharmaceutical Industries Limited lifts EBITDA margin to 30.3% - Multibagg AI
+BHARTIARTL: Bharti Airtel pays ₹2.2 lakh penalty to DoT Karnataka over verification norms - scanx.trade
+ADANIENT: Adani Enterprises Unit AAHL Secures ₹2,790 Crore As Total Fundraising Reaches USD 1.35 Billion - Sahi
+COALINDIA: BEML Share Surges to a Fresh 52-Week High of ₹2,444 After Securing ₹320 Crore Order From Coal India - Kotak Neo
+BAJFINANCE: Bajaj Finance approves $5 billion Euro MTN programme for offshore debt - scanx.trade
+=======================================
+
+[TIMER END] State Summary and Metrics Reporting | Duration: 0.050s | Status: success
+
+========== FINTEL NEWS METRICS ==========
+articles_processed: 1
+kafka_published: 1
+Uptime: 23.05s
+=========================================
+
+
+========== INGESTION CYCLE COMPLETED ==========
+
+========== LATEST NEWS SNAPSHOT ==========
+[LATEST NEWS SNAPSHOT] RELIANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3614
+[LATEST NEWS SNAPSHOT] TCS | Topic: latest-news-snapshot | Partition: 0 | Offset: 3615
+[LATEST NEWS SNAPSHOT] INFY | Topic: latest-news-snapshot | Partition: 0 | Offset: 3616
+[LATEST NEWS SNAPSHOT] HDFCBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3617
+[LATEST NEWS SNAPSHOT] ICICIBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3618
+[LATEST NEWS SNAPSHOT] TATASTEEL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3619
+[LATEST NEWS SNAPSHOT] SBIN | Topic: latest-news-snapshot | Partition: 0 | Offset: 3620
+[LATEST NEWS SNAPSHOT] ITC | Topic: latest-news-snapshot | Partition: 0 | Offset: 3621
+[LATEST NEWS SNAPSHOT] SUNPHARMA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3622
+[LATEST NEWS SNAPSHOT] BHARTIARTL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3623
+[LATEST NEWS SNAPSHOT] ADANIENT | Topic: latest-news-snapshot | Partition: 0 | Offset: 3624
+[LATEST NEWS SNAPSHOT] COALINDIA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3625
+[LATEST NEWS SNAPSHOT] BAJFINANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3626
+[SNAPSHOT COMPLETED] 13/13 companies published.
