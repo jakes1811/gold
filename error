@@ -173,3 +173,330 @@ Uptime: 23.05s
 [LATEST NEWS SNAPSHOT] COALINDIA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3625
 [LATEST NEWS SNAPSHOT] BAJFINANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3626
 [SNAPSHOT COMPLETED] 13/13 companies published.
+
+
+
+(.venv) C:\Users\2000209445\Desktop\FINTEL_UPDATE\news_bronze>python -m producers.news.news_producer
+C:\Users\2000209445\Desktop\FINTEL_UPDATE\news_bronze\producers\news\news_producer.py:38: DeprecationWarning: key_serializer does not implement kafka.serializer.Serializer
+  self.kafka = NewsKafkaPublisher()
+C:\Users\2000209445\Desktop\FINTEL_UPDATE\news_bronze\producers\news\news_producer.py:38: DeprecationWarning: value_serializer does not implement kafka.serializer.Serializer
+  self.kafka = NewsKafkaPublisher()
+FinTel News Producer started.
+Companies configured: 13
+RSS fetch interval: 300 seconds
+Latest snapshot interval: 60 seconds
+
+==========================================================================================
+                 FINTEL NEWS INGESTION CYCLE
+==========================================================================================
+
+[TIMER START] Buffer Replay
+
+========== BUFFER REPLAY ==========
+No pending articles.
+[TIMER END] Buffer Replay | Duration: 0.002s | Status: success
+
+[TIMER START] RSS News Search
+
+MODE: INCREMENTAL SEARCH
+
+
+
+####################################################################################################
+                 FINTEL INCREMENTAL NEWS SEARCH
+####################################################################################################
+
+COMPANY 1/13: RELIANCE
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 4
+
+----------------------------------------------------------------------------------------------------
+                 SELECTED LATEST VALID FINANCIAL NEWS
+----------------------------------------------------------------------------------------------------
+
+Company       : Reliance Industries
+Symbol        : RELIANCE
+Headline      : Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley - ET EnergyWorld
+Publisher     : ET EnergyWorld
+Retrieved Via : Google News RSS
+Published     : Sat, 05 Dec 2026 05:41:06 GMT
+Published UTC : 2026-12-05T05:41:06+00:00
+Article URL   : https://news.google.com/rss/articles/CBMisgJBVV95cUxPdWNwTm51VlZ0NWtlNTZnLVhNMFlLa2s0SnFKXzlDejFFR0ZwQnJCS3VsOGVXVEpvb1JIMkFCZjcyLUR0NmtEeHI4SkFsajNZNVNTdkEtZ2dHOWF1RmpqM0hmOFZJLTVnWUs3bEpzX196X3NYZ1dvaUI3LWF6anFKVnVHamszaUJYUzR6Z2xfVVBISEpYY3dpWHhqQkNOSWxQMUZOankzSksxdlRtcFgzZ08weHZnbWRwNXZHb00tMTVKQ2tuMkxhekpuZVB3ZXdBcklaNUZJSFhlN3JFLVBkam5XUHZhTFZlVk9UR21vT0pUTEZxdjJJSlEzNWoxQWN0QTVVT05LMkNhdlYtZktjOFB3ZDRfeHBDSldKcHRHVkFKRmxjbjk2RmxzMjhBVDg0THfSAf4BQVVfeXFMTzk2bmJXWWNIVXd5Z0JPaEFXT1lwb0k2Tmh6ajV5VTFlSWhfZWxGQUJxWUVEZkFkVU10THJhMUcwWDREaDVldHUxeDBVM2RGNXlTT1VYZW5wempzWWVIRTZ6X2NnY2M5RjBQU0F3RDZfNk5vVzI2S1FrOGhsOUE0NTVzTWxCZU1mNzMySVNqU2MtU2NnNUc4QmtIQTJSR0dKNG13bFBhRGswemdKMXRQYkkzcktWYjJhdUUtTnJVNVk0YUtCbndKMnpwVFZWSjZuUzNKNUhMV0hRN3k3YXItYmx3U1FwNkZBdzUxTUpSUWQ0NGdBMUhncmR5NmhVRVE?oc=5
+
+Description   : <a href="https://news.google.com/rss/articles/CBMisgJBVV95cUxPdWNwTm51VlZ0NWtlNTZnLVhNMFlLa2s0SnFKXzlDejFFR0ZwQnJCS3VsOGVXVEpvb1JIMkFCZjcyLUR0NmtEeHI4SkFsajNZNVNTdkEtZ2dHOWF1RmpqM0hmOFZJLTVnWUs3bEpzX196X3NYZ1dvaUI3LWF6anFKVnVHamszaUJYUzR6Z2xfVVBISEpYY3dpWHhqQkNOSWxQMUZOankzSksxdlRtcFgzZ08weHZnbWRwNXZHb00tMTVKQ2tuMkxhekpuZVB3ZXdBcklaNUZJSFhlN3JFLVBkam5XUHZhTFZlVk9UR21vT0pUTEZxdjJJSlEzNWoxQWN0QTVVT05LMkNhdlYtZktjOFB3ZDRfeHBDSldKcHRHVkFKRmxjbjk2RmxzMjhBVDg0THfSAf4BQVVfeXFMTzk2bmJXWWNIVXd5Z0JPaEFXT1lwb0k2Tmh6ajV5VTFlSWhfZWxGQUJxWUVEZkFkVU10THJhMUcwWDREaDVldHUxeDBVM2RGNXlTT1VYZW5wempzWWVIRTZ6X2NnY2M5RjBQU0F3RDZfNk5vVzI2S1FrOGhsOUE0NTVzTWxCZU1mNzMySVNqU2MtU2NnNUc4QmtIQTJSR0dKNG13bFBhRGswemdKMXRQYkkzcktWYjJhdUUtTnJVNVk0YUtCbndKMnpwVFZWSjZuUzNKNUhMV0hRN3k3YXItYmx3U1FwNkZBdzUxTUpSUWQ0NGdBMUhncmR5NmhVRVE?oc=5" target="_blank">Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley</a>&nbsp;&nbsp;<font color="#6f6f6f">ET EnergyWorld</font>
+
+News Category : analyst_recommendations
+Quality Score : 4
+Filter Status : ACCEPTED
+Reason        : Meaningful financial news signals identified
+----------------------------------------------------------------------------------------------------
+STATUS : NEW VALID ARTICLE FOUND
+
+COMPANY 2/13: TCS
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 3/13: INFY
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 1
+
+----------------------------------------------------------------------------------------------------
+                 SELECTED LATEST VALID FINANCIAL NEWS
+----------------------------------------------------------------------------------------------------
+
+Company       : Infosys
+Symbol        : INFY
+Headline      : Coal India and Infosys among 5 stocks with highest dividend yield. Check details - The Economic Times
+Publisher     : The Economic Times
+Retrieved Via : Google News RSS
+Published     : Sat, 05 Dec 2026 07:34:31 GMT
+Published UTC : 2026-12-05T07:34:31+00:00
+Article URL   : https://news.google.com/rss/articles/CBMihAJBVV95cUxQTnhhanFFSWpxcU41VGpJUlJ5X0s3dkVHTDRfNWp5Q0xRSl9xc1JMSTJpR3VacHIxRHhxR2lFcDFJektsRERWaEJHbHVGUmd5ZGxKQ0JxUFFVdDlxYm90Um54VUZ0Q042ZHF2a0JHNjVKY3Q3ZThadkNZYndOcmdIczA5OV9iRjJoa1U3ejBoUEVDM3ZoZ3FnSTJYQXpQZWVGRHZkb3pLMThxRlFLc2JULWN6S0NNbUhpZTFLS3dIWjlSUnJHNm91RmVFd0tfc1kzdG1zUGdId3R3dmtPRC1UMVM3dm5ROUhXWW9Cd2luYm1kb0V0MFc1YkFhY3VnV3R0TndnTA?oc=5
+
+Description   : <a href="https://news.google.com/rss/articles/CBMihAJBVV95cUxQTnhhanFFSWpxcU41VGpJUlJ5X0s3dkVHTDRfNWp5Q0xRSl9xc1JMSTJpR3VacHIxRHhxR2lFcDFJektsRERWaEJHbHVGUmd5ZGxKQ0JxUFFVdDlxYm90Um54VUZ0Q042ZHF2a0JHNjVKY3Q3ZThadkNZYndOcmdIczA5OV9iRjJoa1U3ejBoUEVDM3ZoZ3FnSTJYQXpQZWVGRHZkb3pLMThxRlFLc2JULWN6S0NNbUhpZTFLS3dIWjlSUnJHNm91RmVFd0tfc1kzdG1zUGdId3R3dmtPRC1UMVM3dm5ROUhXWW9Cd2luYm1kb0V0MFc1YkFhY3VnV3R0TndnTA?oc=5" target="_blank">Coal India and Infosys among 5 stocks with highest dividend yield. Check details</a>&nbsp;&nbsp;<font color="#6f6f6f">The Economic Times</font>
+
+News Category : corporate_actions
+Quality Score : 5
+Filter Status : ACCEPTED
+Reason        : Meaningful financial news signals identified
+----------------------------------------------------------------------------------------------------
+STATUS : NEW VALID ARTICLE FOUND
+
+COMPANY 4/13: HDFCBANK
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 2
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 5/13: ICICIBANK
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 1
+
+----------------------------------------------------------------------------------------------------
+                 SELECTED LATEST VALID FINANCIAL NEWS
+----------------------------------------------------------------------------------------------------
+
+Company       : ICICI Bank
+Symbol        : ICICIBANK
+Headline      : ICICI Bank vs SBI Share: P/E, ROE, Q2 Profit and Dividend Check - Univest
+Publisher     : Univest
+Retrieved Via : Google News RSS
+Published     : Fri, 04 Dec 2026 06:14:00 GMT
+Published UTC : 2026-12-04T06:14:00+00:00
+Article URL   : https://news.google.com/rss/articles/CBMiXEFVX3lxTE5GV0VVT3BFcGZySE8zNGw2X01zLXpVNmtrNnpySzZwU3BrV0M1VXYxUUp3SGhGMUp3Q2FLQ1Jsck5OZGFWUUxxS3BKSFA5N3ZRYzZhZnVLcDliUGN0?oc=5
+
+Description   : <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5GV0VVT3BFcGZySE8zNGw2X01zLXpVNmtrNnpySzZwU3BrV0M1VXYxUUp3SGhGMUp3Q2FLQ1Jsck5OZGFWUUxxS3BKSFA5N3ZRYzZhZnVLcDliUGN0?oc=5" target="_blank">ICICI Bank vs SBI Share: P/E, ROE, Q2 Profit and Dividend Check</a>&nbsp;&nbsp;<font color="#6f6f6f">Univest</font>
+
+News Category : corporate_actions
+Quality Score : 5
+Filter Status : ACCEPTED
+Reason        : Meaningful financial news signals identified
+----------------------------------------------------------------------------------------------------
+STATUS : NEW VALID ARTICLE FOUND
+
+COMPANY 6/13: TATASTEEL
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 12
+
+----------------------------------------------------------------------------------------------------
+                 SELECTED LATEST VALID FINANCIAL NEWS
+----------------------------------------------------------------------------------------------------
+
+Company       : Tata Steel
+Symbol        : TATASTEEL
+Headline      : Revised APL Apollo deal to raise Tata Steel debt, boost presence: Moody's - Business Standard
+Publisher     : Business Standard
+Retrieved Via : Google News RSS
+Published     : Fri, 04 Dec 2026 18:10:27 GMT
+Published UTC : 2026-12-04T18:10:27+00:00
+Article URL   : https://news.google.com/rss/articles/CBMi1wFBVV95cUxQXzdjWTcyUG1YYW9YMzNGVWxoTmNvdUI4WU1PaTdLOGxacWZMTHZ4WHlDYU8zbVA5eTJPZ1JKZ1ZrNGRfZF96eFVZSl9OOEpOUldxem9acVBiaU9MN0w4aEtYaHdvNkdlUmNtQUpUanE5RHI2MkNIODhuOU5ETV9PLUQ5OUlUbFZQNVI0UnY0bWpIRk9KTF8xRHE4SGJUUXNvMTFsTTFsamtiTkN4UWJuVHpnOHk0VUM1bEVtc1pmdmNaT2I4RHVxRFU1SU1KZTA0TmU5NVhyTdIB3AFBVV95cUxPRFNUdE9EYnItOW0yVlk2VGRILWhXUjFSZ3N0bEkyYVg5bThYb1RDSm5PcVEyZmlYdkZRbVhjOEJBWUx2Vzk3bXdxV01CVTh4elF2UElCeDZ6LWhQTHJtZ3EyWUU3LVN0ZG5rUWQxQnR1ejZBM3JsZzdVX2c3Ul92QTBaeTFhQ3Myc2pCYmwwbFEyb1U3RlBVWTJiY293NTY0d1RGZjdzTEtvQ2ZJZGJVWF82Q2xDS3JyRjZ6eWlqSWNTVDAtQzE0ZzBCYkJBUEdrbUV0ZmlyODduMHM3?oc=5
+
+Description   : <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQXzdjWTcyUG1YYW9YMzNGVWxoTmNvdUI4WU1PaTdLOGxacWZMTHZ4WHlDYU8zbVA5eTJPZ1JKZ1ZrNGRfZF96eFVZSl9OOEpOUldxem9acVBiaU9MN0w4aEtYaHdvNkdlUmNtQUpUanE5RHI2MkNIODhuOU5ETV9PLUQ5OUlUbFZQNVI0UnY0bWpIRk9KTF8xRHE4SGJUUXNvMTFsTTFsamtiTkN4UWJuVHpnOHk0VUM1bEVtc1pmdmNaT2I4RHVxRFU1SU1KZTA0TmU5NVhyTdIB3AFBVV95cUxPRFNUdE9EYnItOW0yVlk2VGRILWhXUjFSZ3N0bEkyYVg5bThYb1RDSm5PcVEyZmlYdkZRbVhjOEJBWUx2Vzk3bXdxV01CVTh4elF2UElCeDZ6LWhQTHJtZ3EyWUU3LVN0ZG5rUWQxQnR1ejZBM3JsZzdVX2c3Ul92QTBaeTFhQ3Myc2pCYmwwbFEyb1U3RlBVWTJiY293NTY0d1RGZjdzTEtvQ2ZJZGJVWF82Q2xDS3JyRjZ6eWlqSWNTVDAtQzE0ZzBCYkJBUEdrbUV0ZmlyODduMHM3?oc=5" target="_blank">Revised APL Apollo deal to raise Tata Steel debt, boost presence: Moody's</a>&nbsp;&nbsp;<font color="#6f6f6f">Business Standard</font>
+
+News Category : financial_performance
+Quality Score : 5
+Filter Status : ACCEPTED
+Reason        : Meaningful financial news signals identified
+----------------------------------------------------------------------------------------------------
+STATUS : NEW VALID ARTICLE FOUND
+
+COMPANY 7/13: SBIN
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 5
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 8/13: ITC
+RSS candidates retrieved: 65
+Articles newer than checkpoint: 0
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 9/13: SUNPHARMA
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 1
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 10/13: BHARTIARTL
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 1
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 11/13: ADANIENT
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 1
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+COMPANY 12/13: COALINDIA
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 9
+
+----------------------------------------------------------------------------------------------------
+                 SELECTED LATEST VALID FINANCIAL NEWS
+----------------------------------------------------------------------------------------------------
+
+Company       : Coal India
+Symbol        : COALINDIA
+Headline      : Coal India to back BCGCL's ₹19,000 crore debt financing for coal gasification project - ET EnergyWorld
+Publisher     : ET EnergyWorld
+Retrieved Via : Google News RSS
+Published     : Sat, 05 Dec 2026 09:44:05 GMT
+Published UTC : 2026-12-05T09:44:05+00:00
+Article URL   : https://news.google.com/rss/articles/CBMi3wFBVV95cUxNQ25pU0V5RkdlRV9iVFRTWFZPaFBLZFlFcWdlbVU1NnNkeEtoSXBiUHQ0bVI3aHJWSnN5aUhBbjliLS1hWVhTMFZLemoycnlCZjJHbklMT2xKeE5vZ0RCdS1OQ2d2aWQwVGFzVThzTFA2RnJLTTFweXlCWVFsLU1RbWZ6a0NxRlp2OEIwX3VlX283QUJ3Smk2VmhlTWQ5OHczRGNhcnhjaXR6dmM0clBCWjZDYm5wRUZTcTd0RU1iWGx1RnBDRnRJQkJ5TnVybmNUUTZlVVFzbFpobzF4Q1dv0gHkAUFVX3lxTE9pS0ViRU1SYmFMTV9Zc3pOMFFjdm03YW9nTjhxX1ZZczd6UHRVRzVCdzRzMGhleVZaWDgyc1pxdElqZ2ZaMGJhemw1aTZ1cDNWT3hFbFpycmtBUkYySHk3aFF2dEdycno3WkpkemdYYlpWZ1VwUDBMWGs3RFFLVkhlUFJtc3BnSHV5R2d0Szh4bkkwb0l3MUtSdkQ0RVFPMnVEVlVmRUpoM0xnNC1WUjVhczRNSWNCN2J5bjdSbVgxMlJEV3JORWtHNHRFMFAwY2o5U01PaXdIMm1hQ2lYV0dRaW96dw?oc=5
+
+Description   : <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxNQ25pU0V5RkdlRV9iVFRTWFZPaFBLZFlFcWdlbVU1NnNkeEtoSXBiUHQ0bVI3aHJWSnN5aUhBbjliLS1hWVhTMFZLemoycnlCZjJHbklMT2xKeE5vZ0RCdS1OQ2d2aWQwVGFzVThzTFA2RnJLTTFweXlCWVFsLU1RbWZ6a0NxRlp2OEIwX3VlX283QUJ3Smk2VmhlTWQ5OHczRGNhcnhjaXR6dmM0clBCWjZDYm5wRUZTcTd0RU1iWGx1RnBDRnRJQkJ5TnVybmNUUTZlVVFzbFpobzF4Q1dv0gHkAUFVX3lxTE9pS0ViRU1SYmFMTV9Zc3pOMFFjdm03YW9nTjhxX1ZZczd6UHRVRzVCdzRzMGhleVZaWDgyc1pxdElqZ2ZaMGJhemw1aTZ1cDNWT3hFbFpycmtBUkYySHk3aFF2dEdycno3WkpkemdYYlpWZ1VwUDBMWGs3RFFLVkhlUFJtc3BnSHV5R2d0Szh4bkkwb0l3MUtSdkQ0RVFPMnVEVlVmRUpoM0xnNC1WUjVhczRNSWNCN2J5bjdSbVgxMlJEV3JORWtHNHRFMFAwY2o5U01PaXdIMm1hQ2lYV0dRaW96dw?oc=5" target="_blank">Coal India to back BCGCL's ₹19,000 crore debt financing for coal gasification project</a>&nbsp;&nbsp;<font color="#6f6f6f">ET EnergyWorld</font>
+
+News Category : financial_performance
+Quality Score : 5
+Filter Status : ACCEPTED
+Reason        : Meaningful financial news signals identified
+----------------------------------------------------------------------------------------------------
+STATUS : NEW VALID ARTICLE FOUND
+
+COMPANY 13/13: BAJFINANCE
+RSS candidates retrieved: 100
+Articles newer than checkpoint: 1
+STATUS : NO NEW VALID NEWS
+Existing latest-news record remains unchanged.
+
+
+
+####################################################################################################
+                 INCREMENTAL SEARCH SUMMARY
+####################################################################################################
+Companies Configured : 13
+Successful Searches  : 13
+New Valid Articles   : 5
+####################################################################################################
+[TIMER END] RSS News Search | Duration: 29.243s | Status: success
+
+========== SEARCH RESULTS ==========
+Articles selected: 5
+Successful companies: 13
+
+[TIMER START] Article Processing and Publishing
+[NEW ARTICLE] d3a850edc396defbd1e3e1e0c9514c493d66b7865b7ace91189692ed31c630f5 | Topic: raw-news-events | Partition: 0 | Offset: 5
+[STATE UPDATED] RELIANCE | Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley - ET EnergyWorld
+[NO NEW NEWS] TCS | Checkpoint updated.
+[NEW ARTICLE] c537cd566d7d5350c37c331a07063066f328552096b86be684081f6e8ee3d3a0 | Topic: raw-news-events | Partition: 0 | Offset: 6
+[STATE UPDATED] INFY | Coal India and Infosys among 5 stocks with highest dividend yield. Check details - The Economic Times
+[NO NEW NEWS] HDFCBANK | Checkpoint updated.
+[NEW ARTICLE] 88bca6477903897e10316b82d8174aa644b23bbf7d59434280f320f64eea9941 | Topic: raw-news-events | Partition: 0 | Offset: 7
+[STATE UPDATED] ICICIBANK | ICICI Bank vs SBI Share: P/E, ROE, Q2 Profit and Dividend Check - Univest
+[NEW ARTICLE] 5d56e2f742b1f7afa2ca531eff9fb9ac31408596535e9129c7f2fd19b88b305d | Topic: raw-news-events | Partition: 0 | Offset: 8
+[STATE UPDATED] TATASTEEL | Revised APL Apollo deal to raise Tata Steel debt, boost presence: Moody's - Business Standard
+[NO NEW NEWS] SBIN | Checkpoint updated.
+[NO NEW NEWS] ITC | Checkpoint updated.
+[NO NEW NEWS] SUNPHARMA | Checkpoint updated.
+[NO NEW NEWS] BHARTIARTL | Checkpoint updated.
+[NO NEW NEWS] ADANIENT | Checkpoint updated.
+[NEW ARTICLE] b47046507f831478c49f74ae25bc1b612de9e658e63d32dc58f958ba4de7eeff | Topic: raw-news-events | Partition: 0 | Offset: 9
+[STATE UPDATED] COALINDIA | Coal India to back BCGCL's ₹19,000 crore debt financing for coal gasification project - ET EnergyWorld
+[NO NEW NEWS] BAJFINANCE | Checkpoint updated.
+[TIMER END] Article Processing and Publishing | Duration: 0.768s | Status: success
+
+[TIMER START] State Summary and Metrics Reporting
+
+========== FINTEL NEWS STATE ==========
+Companies with checkpoints : 13
+Companies with latest news : 13
+
+Latest stored news:
+RELIANCE: Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley - ET EnergyWorld
+TCS: Tata Consultancy Services (NSE: TCS) Price Target 2026: Consensus, Q2 FY27 Drivers and Risks - Kalkine India
+INFY: Coal India and Infosys among 5 stocks with highest dividend yield. Check details - The Economic Times
+HDFCBANK: News18 concludes four-city Rising Bharat Summit in partnership with HDFC Bank - BMI
+ICICIBANK: ICICI Bank vs SBI Share: P/E, ROE, Q2 Profit and Dividend Check - Univest
+TATASTEEL: Revised APL Apollo deal to raise Tata Steel debt, boost presence: Moody's - Business Standard
+SBIN: ICICI Bank, RIL, SBI: Jefferies Names 10 Stocks To Buy As India Defies A 20-Year Earnings Trend - NDTV Profit
+ITC: Frontline Corporation Ltd inks logistics agreement with ITC Ltd - EquityBulls
+SUNPHARMA: Sun Pharmaceutical Industries Limited lifts EBITDA margin to 30.3% - Multibagg AI
+BHARTIARTL: Bharti Airtel pays ₹2.2 lakh penalty to DoT Karnataka over verification norms - scanx.trade
+ADANIENT: Adani Enterprises Unit AAHL Secures ₹2,790 Crore As Total Fundraising Reaches USD 1.35 Billion - Sahi
+COALINDIA: Coal India to back BCGCL's ₹19,000 crore debt financing for coal gasification project - ET EnergyWorld
+BAJFINANCE: Bajaj Finance approves $5 billion Euro MTN programme for offshore debt - scanx.trade
+=======================================
+
+[TIMER END] State Summary and Metrics Reporting | Duration: 0.043s | Status: success
+
+========== FINTEL NEWS METRICS ==========
+articles_processed: 5
+kafka_published: 5
+Uptime: 30.08s
+=========================================
+
+
+========== INGESTION CYCLE COMPLETED ==========
+
+========== LATEST NEWS SNAPSHOT ==========
+[LATEST NEWS SNAPSHOT] RELIANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3692
+[LATEST NEWS SNAPSHOT] TCS | Topic: latest-news-snapshot | Partition: 0 | Offset: 3693
+[LATEST NEWS SNAPSHOT] INFY | Topic: latest-news-snapshot | Partition: 0 | Offset: 3694
+[LATEST NEWS SNAPSHOT] HDFCBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3695
+[LATEST NEWS SNAPSHOT] ICICIBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3696
+[LATEST NEWS SNAPSHOT] TATASTEEL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3697
+[LATEST NEWS SNAPSHOT] SBIN | Topic: latest-news-snapshot | Partition: 0 | Offset: 3698
+[LATEST NEWS SNAPSHOT] ITC | Topic: latest-news-snapshot | Partition: 0 | Offset: 3699
+[LATEST NEWS SNAPSHOT] SUNPHARMA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3700
+[LATEST NEWS SNAPSHOT] BHARTIARTL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3701
+[LATEST NEWS SNAPSHOT] ADANIENT | Topic: latest-news-snapshot | Partition: 0 | Offset: 3702
+[LATEST NEWS SNAPSHOT] COALINDIA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3703
+[LATEST NEWS SNAPSHOT] BAJFINANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3704
+[SNAPSHOT COMPLETED] 13/13 companies published.
+
+========== LATEST NEWS SNAPSHOT ==========
+[LATEST NEWS SNAPSHOT] RELIANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3705
+[LATEST NEWS SNAPSHOT] TCS | Topic: latest-news-snapshot | Partition: 0 | Offset: 3706
+[LATEST NEWS SNAPSHOT] INFY | Topic: latest-news-snapshot | Partition: 0 | Offset: 3707
+[LATEST NEWS SNAPSHOT] HDFCBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3708
+[LATEST NEWS SNAPSHOT] ICICIBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3709
+[LATEST NEWS SNAPSHOT] TATASTEEL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3710
+[LATEST NEWS SNAPSHOT] SBIN | Topic: latest-news-snapshot | Partition: 0 | Offset: 3711
+[LATEST NEWS SNAPSHOT] ITC | Topic: latest-news-snapshot | Partition: 0 | Offset: 3712
+[LATEST NEWS SNAPSHOT] SUNPHARMA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3713
+[LATEST NEWS SNAPSHOT] BHARTIARTL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3714
+[LATEST NEWS SNAPSHOT] ADANIENT | Topic: latest-news-snapshot | Partition: 0 | Offset: 3715
+[LATEST NEWS SNAPSHOT] COALINDIA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3716
+[LATEST NEWS SNAPSHOT] BAJFINANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3717
+[SNAPSHOT COMPLETED] 13/13 companies published.
+
+========== LATEST NEWS SNAPSHOT ==========
+[LATEST NEWS SNAPSHOT] RELIANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3718
+[LATEST NEWS SNAPSHOT] TCS | Topic: latest-news-snapshot | Partition: 0 | Offset: 3719
+[LATEST NEWS SNAPSHOT] INFY | Topic: latest-news-snapshot | Partition: 0 | Offset: 3720
+[LATEST NEWS SNAPSHOT] HDFCBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3721
+[LATEST NEWS SNAPSHOT] ICICIBANK | Topic: latest-news-snapshot | Partition: 0 | Offset: 3722
+[LATEST NEWS SNAPSHOT] TATASTEEL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3723
+[LATEST NEWS SNAPSHOT] SBIN | Topic: latest-news-snapshot | Partition: 0 | Offset: 3724
+[LATEST NEWS SNAPSHOT] ITC | Topic: latest-news-snapshot | Partition: 0 | Offset: 3725
+[LATEST NEWS SNAPSHOT] SUNPHARMA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3726
+[LATEST NEWS SNAPSHOT] BHARTIARTL | Topic: latest-news-snapshot | Partition: 0 | Offset: 3727
+[LATEST NEWS SNAPSHOT] ADANIENT | Topic: latest-news-snapshot | Partition: 0 | Offset: 3728
+[LATEST NEWS SNAPSHOT] COALINDIA | Topic: latest-news-snapshot | Partition: 0 | Offset: 3729
+[LATEST NEWS SNAPSHOT] BAJFINANCE | Topic: latest-news-snapshot | Partition: 0 | Offset: 3730
+[SNAPSHOT COMPLE
